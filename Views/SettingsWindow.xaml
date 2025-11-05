@@ -1,0 +1,66 @@
+<Window x:Class="WorkTimeCalculator.Views.SettingsWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             Title="Cài đặt"
+             Height="450" Width="500"
+             WindowStartupLocation="CenterOwner"
+             ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Cài đặt"
+                   Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                   Margin="0,0,0,16" />
+
+        <StackPanel Grid.Row="1" Orientation="Vertical">
+            <TextBlock Text="Giờ nghỉ trưa"
+                       Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                       Margin="0,0,0,8" />
+
+            <materialDesign:TimePicker Style="{StaticResource MaterialDesignTimePicker}"
+                                       materialDesign:HintAssist.Hint="Giờ bắt đầu nghỉ trưa"
+                                       Width="150"
+                                       Is24Hours="False"
+                                       SelectedTime="{Binding LunchStartTime}"
+                                       Margin="0,0,0,16" />
+
+            <materialDesign:TimePicker Style="{StaticResource MaterialDesignTimePicker}"
+                                       materialDesign:HintAssist.Hint="Giờ kết thúc nghỉ trưa"
+                                       Width="150"
+                                       Is24Hours="False"
+                                       SelectedTime="{Binding LunchEndTime}"
+                                       Margin="0,0,0,24" />
+
+            <CheckBox Content="Tự động điền thời gian hiện tại khi khởi động"
+                      IsChecked="{Binding AutoFillStartTime}"
+                      Style="{StaticResource MaterialDesignCheckBox}"
+                      Margin="0,0,0,16" />
+
+            <CheckBox Content="Tự động khởi động ứng dụng cùng Windows"
+                      IsChecked="{Binding StartWithWindows}"
+                      Style="{StaticResource MaterialDesignCheckBox}"
+                      Margin="0,0,0,16" />
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="HỦY"
+                    Margin="0,0,8,0"
+                    Padding="16,8"
+                    Click="CancelButton_Click" />
+
+            <Button Style="{StaticResource MaterialDesignRaisedButton}"
+                    Command="{Binding SaveCommand}"
+                    Content="LƯU" />
+        </StackPanel>
+    </Grid>
+</Window>

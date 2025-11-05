@@ -1,0 +1,16 @@
+<UserControl x:Class="WorkTimeCalculator.Views.Controls.TimePickerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root">
+    <StackPanel Orientation="Horizontal">
+        <ComboBox Width="70" Margin="0,0,6,0"
+                  ItemsSource="{Binding Hours, ElementName=root}"
+                  SelectedItem="{Binding SelectedHour, ElementName=root, Mode=TwoWay}"
+                  ToolTip="Giờ (0-23)"/>
+        <TextBlock Text=":" VerticalAlignment="Center"/>
+        <ComboBox Width="70" Margin="6,0,0,0"
+                  ItemsSource="{Binding Minutes, ElementName=root}"
+                  SelectedItem="{Binding SelectedMinute, ElementName=root, Mode=TwoWay}"
+                  ToolTip="Phút (00-59)"/>
+    </StackPanel>
+</UserControl>
